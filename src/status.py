@@ -1,6 +1,11 @@
-"""Small status helper used to demonstrate static analysis."""
+"""Формирование строки состояния для учебного репозитория."""
 
 
-def status_message(service: str) -> str:
-    """Return a human-readable status for a named training service."""
-    return f"{service}: operational"
+def format_status(version: str, deployed: bool) -> str:
+    """Возвращает человекочитаемое состояние публикации."""
+    state = "deployed" if deployed else "draft"
+    return f"{version}: {state}"
+
+
+if __name__ == "__main__":
+    print(format_status("1.0", deployed=True))
